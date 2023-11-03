@@ -195,6 +195,8 @@ $ cmake --build . -t install
 
 Remember that library will be installed to default location (/lib, /usr and /bin) if `CMAKE_PREFIX_PATH` was not specified during configuration process!
 
+Note, that if you install Rito to default location, you might need to prefix install command with `sudo`!
+
 ***
 
 # Windows
