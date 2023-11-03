@@ -71,7 +71,7 @@ Alternatively, you can download either binary or source from [CMake website](htt
 - Net
 - NetSSL
 
-#### System package
+#### System package (recommended)
 
 It's easiest to get Poco as system package. For example:
 
@@ -81,9 +81,28 @@ Ubuntu/debian:
 $ sudo apt install libpoco-dev
 ```
 
-#### Build from sources
+Arch/Manjaro:
+
+``` bash
+$ sudo pacman -S poco
+```
 
 #### Use vcpkg
+
+If you don't have POCO available as a system package, you can use [vcpkg](https://vcpkg.io/en/) to download and build POCO from sources. You can either install it yourself (for example by following [official guide](https://vcpkg.io/en/getting-started)), or you can [clone Rito with submodules](https://github.com/bartekprtc/rito/wiki/Cloning-Rito) (recursively) and use vcpkg submodule.
+
+If you use vcpkg as submodule, below commands should download and install POCO with required components and its dependencies. Go to Rito directory and type:
+
+``` bash
+$ cd tools/vcpkg
+$ ./bootstrap-vcpkg.sh
+$ ./vcpkg install poco[netssl]
+
+```
+
+
+
+#### Build from sources
 
 ## Build
 
