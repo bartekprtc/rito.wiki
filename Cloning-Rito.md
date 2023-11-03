@@ -1,5 +1,3 @@
-# Regular clone
-
 In order to clone Rito repo, simply type
 
 ``` bash
