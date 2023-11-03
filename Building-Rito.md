@@ -131,7 +131,7 @@ You can specify build type (Debug, Release) by setting `CMAKE_BUILD_TYPE` variab
 
 You can specify installation prefix (where Rito will be installed after building `install` target) by setting `CMAKE_INSTALL_PREFIX` variable:
 - `-DCMAKE_INSTALL_PREFIX=install` will set installation path to `./install`
-- Not specifying `CMAKE_INSTALL_PREFIX` will use default system paths for libraries (for example /lib, /usr, /bin)
+- Not specifying `CMAKE_INSTALL_PREFIX` will use default system paths for libraries (for example /lib, /usr)
 
 **If using vcpkg**
 
@@ -193,7 +193,7 @@ $ cd build
 $ cmake --build . -t install
 ```
 
-Remember that library will be installed to default location (/lib, /usr and /bin) if `CMAKE_PREFIX_PATH` was not specified during configuration process!
+Remember that library will be installed to default location (/lib, /usr) if `CMAKE_PREFIX_PATH` was not specified during configuration process!
 
 Note, that if you install Rito to default location, you might need to prefix install command with `sudo`!
 
