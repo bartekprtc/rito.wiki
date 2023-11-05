@@ -32,6 +32,7 @@ There are no real rules for contributions, just make sure that all builds/tests/
 There are two jobs (GitHub Actions) which run on every delivery:
 - Linux build,
 - Windows build.
+
 Linux uses gcc-13 and Windows uses cl (msvc). Both builds run tests (although there aren't many, yet).
 On top of that, Linux build runs coverage check as well, although the coverage limit is not very high.
 
@@ -39,7 +40,7 @@ On top of that, Linux build runs coverage check as well, although the coverage l
 
 Test environment is there, but for now not a lot of tests have been implemented. Testing introduces new dependency: `gtest`, at least 1.10. All build dependencies ([Linux](https://github.com/bartekprtc/rito/wiki/Building-Rito#dependencies) or [Windows](https://github.com/bartekprtc/rito/wiki/Building-Rito#dependencies-1)) have to be met as well.
 
-### Getting the dependencies
+### Getting dependencies
 
 #### Linux
 
@@ -114,3 +115,34 @@ Assuming you've used vcpkg to get dependencies:
 > ctest -VV --test-dir build
 ```
 
+## Coverage
+
+Coverage report can be generated only on linux with gcc. New dependency is introduced here: `lcov`. [Test dependencies](https://github.com/bartekprtc/rito/wiki/Contributing#tests) have to be met as well. It can be easily installed via system package manager:
+
+Ubuntu/Debian:
+
+``` bash 
+$ sudo apt install lcov
+```
+
+Arch/Manjaro:
+
+``` bash
+$ sudo pacman -S lcov
+```
+
+Generating coverage report can be done with:
+
+``` bash
+# Configure rito (if all dependencies are installed as system packages):
+$ cmake -S . -B build -DBUILD_TESTING=On -DCMAKE_BUILD_TYPE=Debug
+
+# Configure rito (if some dependencies are managed with vcpkg):
+$ cmake -S . -B build -DBUILD_TESTING=On -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_TOOLCHAIN_FILE=tools/vcpkg/scripts/buildsystems/vcpkg.cmake"
+
+# Build and run coverage check
+$ cmake --build build -t Rito-coverage
+
+# View coverage report
+$ firefox build/Rito-coverage/index.html
+```
