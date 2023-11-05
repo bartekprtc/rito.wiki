@@ -235,7 +235,7 @@ Easiest way to get this dependency on Windows is to use [vcpkg](https://vcpkg.io
 If you use vcpkg as submodule, below commands should download and install POCO with required components and its dependencies. Go to Rito directory and type:
 
 ``` powershell
-> cd tools/vcpkg
+> cd tools\vcpkg
 > .bootstrap-vcpkg.bat
 > .\vcpkg.exe install poco[netssl]
 ```
@@ -268,7 +268,7 @@ With msvc build type is specified with build step rather than configure.
 **Installation path**
 
 You can specify installation prefix (where Rito will be installed after building `install` target) by setting `CMAKE_INSTALL_PREFIX` variable:
-- `-DCMAKE_INSTALL_PREFIX=install` will set installation path to `./install`
+- `-DCMAKE_INSTALL_PREFIX=install` will set installation path to `.\install`
 - Not specifying `CMAKE_INSTALL_PREFIX` will use default system path (C:/Program Files (x86)/Rito/)
 
 **If using vcpkg**
@@ -298,7 +298,7 @@ If you installed POCO via vcpkg (as submodule), want default installation path, 
 But if you want to build with ninja, as static library and install it locally, you can do:
 
 ``` powershell
-> cmake -S . -B build "-DCMAKE_TOOLCHAIN_FILE=tools/vcpkg/scripts/buildsystems/vcpkg.cmake" -G Ninja -DBUILD_SHARED_LIBS=Off -DCMAKE_INSTALL_PREFIX=build\install
+> cmake -S . -B build "-DCMAKE_TOOLCHAIN_FILE=.\tools\vcpkg\scripts\buildsystems\vcpkg.make" -G Ninja -DBUILD_SHARED_LIBS=Off -DCMAKE_INSTALL_PREFIX=build\install
 ```
 
 ### Build library
