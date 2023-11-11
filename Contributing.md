@@ -18,7 +18,7 @@ Even though this project is very small and it doesn't really make sense to set u
     - [ ] Coverage limit increased to 50%
     - [ ] Coverage limit increased to 70%
     - [ ] Coverage limit increased to 90%
-- [ ] Static analysis
+- [x] Static analysis
 - [ ] Sanitizers (Address, memory and UB)
 - [ ] Dynamic analysis (e.g., valgrind)
 
@@ -33,7 +33,7 @@ There are two jobs (GitHub Actions) which run on every delivery:
 - Linux build,
 - Windows build.
 
-Linux uses gcc-13 and Windows uses cl (msvc). Both builds run tests (although there aren't many, yet).
+Linux uses gcc and clang-16 and Windows uses cl (msvc). Both builds run tests (although there aren't many, yet).
 On top of that, Linux build runs coverage check as well, although the coverage limit is not very high.
 
 ## Tests
@@ -117,7 +117,7 @@ Assuming you've used vcpkg to get dependencies:
 
 ## Coverage
 
-Coverage report can be generated only on linux with gcc. New dependency is introduced here: `lcov`. [Test dependencies](https://github.com/bartekprtc/rito/wiki/Contributing#tests) have to be met as well. It can be easily installed via system package manager:
+Coverage report can be generated only on linux. New dependency is introduced here: `lcov`. [Test dependencies](https://github.com/bartekprtc/rito/wiki/Contributing#tests) have to be met as well. It can be easily installed via system package manager:
 
 Ubuntu/Debian:
 
@@ -145,4 +145,19 @@ $ cmake --build build -t Rito-coverage
 
 # View coverage report
 $ firefox build/Rito-coverage/index.html
+```
+
+## Static analysis
+
+Static analysis is implemented with clang-tidy (version 16 or above). It runs when `STATIC_ANALYSIS` option is set to `On`. You can run it with below commands:
+
+``` bash
+# Configure rito (if all dependencies are installed as system packages):
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DSTATIC_ANALYSIS=On
+
+# Configure rito (if some dependencies are managed with vcpkg):
+$ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_TOOLCHAIN_FILE=tools/vcpkg/scripts/buildsystems/vcpkg.cmake" -DSTATIC_ANALYSIS=On
+
+# Build and analyse
+$ cmake --build build
 ```
