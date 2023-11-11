@@ -4,14 +4,14 @@ Rito can be built on Linux with **gcc**.
 
 ## Dependencies
 
-- **gcc** 13 (or above), due to `<format>` library being used
+- **gcc** 11 (or above) or **clang** 16 (or above)
 - **make** or **ninja** (whichever you prefer)
 - **cmake** 3.25 (or above)
 - **POCO** 1.14 (or above, although it'll probably work with any 1.* version)
 
-### gcc
+### gcc/clang
 
-gcc is available as package on any major Linux distribution. You can install it with system package manager. 
+gcc and clang are available as package on any major Linux distribution. You can install any of them with system package manager. 
 
 Ubuntu/Debian:
 
@@ -19,10 +19,22 @@ Ubuntu/Debian:
 $ sudo apt install gcc
 ```
 
+or
+
+``` bash
+$ sudo apt install clang
+```
+
 Arch/Manjaro:
 
 ``` bash
 $ sudo pacman -S gcc
+```
+
+or
+
+``` bash
+$ sudo pacman -S clang
 ```
 
 ### make/ninja
@@ -47,7 +59,7 @@ You can also get ninja from [ninja website](https://ninja-build.org/)
 
 ### cmake
 
-Similarly to gcc, cmake should be available via package manager on any major Linux distribution.
+Similarly to gcc or clang, cmake should be available via package manager on any major Linux distribution.
 
 Ubuntu/Debian:
 
