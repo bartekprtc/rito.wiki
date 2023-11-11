@@ -19,8 +19,7 @@ Even though this project is very small and it doesn't really make sense to set u
     - [ ] Coverage limit increased to 70%
     - [ ] Coverage limit increased to 90%
 - [x] Static analysis
-- [ ] Sanitizers (Address, memory and UB)
-- [ ] Dynamic analysis (e.g., valgrind)
+- [x] Sanitizers (Address, memory and UB)
 
 # Contributing
 There are no real rules for contributions, just make sure that all builds/tests/analysis run fine. In the next chapter you can find some tips on what targets are available for testing and code quality tools and how to build/run them. CI can help as well.
@@ -161,3 +160,7 @@ $ cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug "-DCMAKE_TOOLCHAIN_FILE=tools/vcp
 # Build and analyse
 $ cmake --build build
 ```
+
+## Sanitizers
+
+Sanitizers (address, memory and undefined behaviour) are run automatically with tests
